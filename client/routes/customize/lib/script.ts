@@ -72,7 +72,7 @@ export function getLinuxSuffix(platform: PlatformSelection): string {
     return '-arm64';
   }
   if (platform['linux-arm32']) {
-    return '-arm64';
+    return '-arm32';
   }
   if (platform['linux-ppc64le']) {
     return '-ppc64le';

@@ -314,6 +314,8 @@ function getInitialConfig(): BuildStore {
       [Native.Linux]: false,
       [Native.LinuxARM64]: false,
       [Native.LinuxARM32]: false,
+      [Native.LinuxPPC64LE]: false,
+      [Native.LinuxRISCV64]: false,
       [Native.MacOS]: false,
       [Native.MacOSARM64]: false,
       [Native.Windows]: false,

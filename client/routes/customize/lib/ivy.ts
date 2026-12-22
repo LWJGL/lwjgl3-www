@@ -200,7 +200,7 @@ export function generateIvy({
 
         let predicates = artifact.natives
           .filter((p) => platform[p])
-          .map((p) => `<equals arg1="\${lwjgl.natives}" arg2="native-${p}"/>`);
+          .map((p) => `<equals arg1="\${lwjgl.natives}" arg2="natives-${p}"/>`);
 
         return `\t<condition property="lwjgl.natives.${getArtifactName(
           artifact,
