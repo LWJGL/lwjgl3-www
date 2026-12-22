@@ -26,10 +26,9 @@ The production process involves the following steps:
 ## Official Docker image
 
 ```shell
-# requires logging in with Github credentials
-docker pull docker.pkg.github.com/lwjgl/lwjgl3-www/lwjgl-website
+docker pull ghcr.io/lwjgl/lwjgl3-www/lwjgl-website
 # to inspect the image run
-docker run -it --rm docker.pkg.github.com/lwjgl/lwjgl3-www/lwjgl-website sh
+docker run -it --rm ghcr.io/lwjgl/lwjgl3-www/lwjgl-website sh
 ```
 
 ## Test production build locally
