@@ -45,8 +45,8 @@ const GuideRoute: React.FC = () => (
           <a href="https://jdk.java.net/" rel="noopener external" target="_blank">
             Java SE Development Kit
           </a>{' '}
-          (JDK), LWJGL requires version 8 or higher. Then proceed by setting up a project in your favorite IDE and
-          configuring it as described in the{' '}
+          (JDK), LWJGL requires version 8 or higher (version 25 or higher for the 3.5.0 nightly builds). Then proceed by
+          setting up a project in your favorite IDE and configuring it as described in the{' '}
           <a href="https://github.com/LWJGL/lwjgl3-wiki/wiki/1.2.-Install" target="_blank" rel="noopener external">
             Installation Guide
           </a>
@@ -163,9 +163,8 @@ const GuideRoute: React.FC = () => (
 
         <p>
           Note that the target native architecture is determined by <em>os.arch</em> of the JVM that runs Ant. For
-          cross-compiling, use the LWJGL_BUILD_ARCH environment variable to override it (set it to <em>x86</em> or{' '}
-          <em>x64</em>
-          ).
+          cross-compiling, use the LWJGL_BUILD_ARCH environment variable to override it (e.g. set it to <em>x64</em> or{' '}
+          <em>arm64</em>).
         </p>
 
         <p>

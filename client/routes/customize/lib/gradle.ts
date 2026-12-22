@@ -19,6 +19,7 @@ export function generateGradle({
 }: ScriptState) {
   const versionString = getVersion(version, build);
   const hasBoM = 323 <= versionNum(version);
+  const has32bit = versionNum(version) < 350; // linux-arm32 & windows-x86 were dropped in 3.5.0
 
   let script = platformSingle === null ? 'import org.gradle.internal.os.OperatingSystem\n\n' : '';
 
@@ -73,7 +74,7 @@ export function generateGradle({
 \t\tproject.ext.lwjglNatives = "natives-linux"
 \t\tdef osArch = System.getProperty("os.arch")
 \t\tif (osArch.startsWith("arm") || osArch.startsWith("aarch64")) {
-\t\t\tproject.ext.lwjglNatives += osArch.contains("64") || osArch.startsWith("armv8") ? "-arm64" : "-arm32"
+\t\t\tproject.ext.lwjglNatives += ${has32bit ? 'osArch.contains("64") || osArch.startsWith("armv8") ? "-arm64" : "-arm32"' : '"-arm64"'}
 \t\t} else if  (osArch.startsWith("ppc")) {
 \t\t\tproject.ext.lwjglNatives += "-ppc64le"
 \t\t} else if  (osArch.startsWith("riscv")) {
@@ -101,9 +102,13 @@ export function generateGradle({
             : `
 \tcase OperatingSystem.WINDOWS:
 \t\tdef osArch = System.getProperty("os.arch")
-\t\tproject.ext.lwjglNatives = osArch.contains("64")
+\t\tproject.ext.lwjglNatives = ${
+              has32bit
+                ? `osArch.contains("64")
 \t\t\t? "natives-windows\${osArch.startsWith("aarch64") ? "-arm64" : ""}"
-\t\t\t: "natives-windows-x86"
+\t\t\t: "natives-windows-x86"`
+                : `osArch.startsWith("aarch64") ? "natives-windows-arm64" : "natives-windows"`
+            }
 \t\tbreak`;
       }
       script += `
@@ -125,7 +130,7 @@ export function generateGradle({
 \t\t\t"natives-linux${getLinuxSuffix(platform)}"`
             : `\n\t\tarrayOf("Linux", "SunOS", "Unix").any { name.startsWith(it) } ->
 \t\t\tif (arrayOf("arm", "aarch64").any { arch.startsWith(it) })
-\t\t\t\t"natives-linux\${if (arch.contains("64") || arch.startsWith("armv8")) "-arm64" else "-arm32"}"
+\t\t\t\t${has32bit ? '"natives-linux${if (arch.contains("64") || arch.startsWith("armv8")) "-arm64" else "-arm32"}"' : '"natives-linux-arm64"'}
 \t\t\telse if (arch.startsWith("ppc"))
 \t\t\t\t"natives-linux-ppc64le"
 \t\t\telse if (arch.startsWith("riscv"))
@@ -147,10 +152,14 @@ export function generateGradle({
             ? `\n\t\tarrayOf("Windows").any { name.startsWith(it) }                ->
 \t\t\t"natives-windows${platform.windows ? '' : platform['windows-arm64'] ? '-arm64' : '-x86'}"`
             : `\n\t\tarrayOf("Windows").any { name.startsWith(it) }                ->
-\t\t\tif (arch.contains("64"))
+${
+                has32bit
+                  ? `\t\t\tif (arch.contains("64"))
 \t\t\t\t"natives-windows\${if (arch.startsWith("aarch64")) "-arm64" else ""}"
 \t\t\telse
-\t\t\t\t"natives-windows-x86"`;
+\t\t\t\t"natives-windows-x86"`
+                  : `\t\t\t"natives-windows\${if (arch.startsWith("aarch64")) "-arm64" else ""}"`
+              }`;
       }
       script += `
 \t\telse                                                                            ->

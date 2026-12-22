@@ -22,6 +22,7 @@ export enum Version {
   LWJGL341 = '3.4.1',
   LWJGL342 = '3.4.2',
   LWJGL343 = '3.4.3',
+  LWJGL350 = '3.5.0',
   Nightly = 'nightly',
 }
 
@@ -209,6 +210,8 @@ export interface NativeDefinition {
   id: Native;
   title: string;
   since: Version;
+  /** The first version that no longer supports this platform. */
+  until?: Version;
 }
 
 export type NativeMap = { [key in Native]: NativeDefinition };

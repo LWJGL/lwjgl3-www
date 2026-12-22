@@ -140,6 +140,7 @@ function getInitialConfig(): BuildStore {
           id: Native.LinuxARM32,
           title: 'Linux arm32',
           since: Version.LWJGL323,
+          until: Version.LWJGL350,
         },
         [Native.LinuxPPC64LE]: {
           id: Native.LinuxPPC64LE,
@@ -170,6 +171,7 @@ function getInitialConfig(): BuildStore {
           id: Native.WindowsX86,
           title: 'Windows x86',
           since: Version.LWJGL323,
+          until: Version.LWJGL350,
         },
         [Native.WindowsARM64]: {
           id: Native.WindowsARM64,

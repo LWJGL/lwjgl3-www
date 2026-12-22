@@ -2,6 +2,7 @@ import { Checkbox } from '~/components/forms/Selection';
 import { useStore, useDispatch } from './store';
 import {
   versionNum,
+  isNativeAvailable,
   createActionPlatformToggle,
   selectorNatives,
   selectorArtifactsVersion,
@@ -21,7 +22,7 @@ export const BuildPlatform: React.FC<{ children?: never }> = () => {
     <>
       <h4>Natives</h4>
       {platforms
-        .filter((platform: Native) => versionNum(natives[platform].since) <= vnum)
+        .filter((platform: Native) => isNativeAvailable(natives[platform], version))
         .map((platform: Native) => (
           <Checkbox
             key={platform}

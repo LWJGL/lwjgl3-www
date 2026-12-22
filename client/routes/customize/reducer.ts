@@ -13,6 +13,7 @@ import type {
   Version,
   Language,
   Native,
+  NativeDefinition,
 } from './types';
 
 export enum Action {
@@ -412,6 +413,11 @@ export function versionNum(version: Version) {
   return parseInt(version.replace(/\./g, ''), 10);
 }
 
+export function isNativeAvailable({ since, until }: NativeDefinition, version: Version) {
+  const vnum = versionNum(version);
+  return versionNum(since) <= vnum && (until === undefined || vnum < versionNum(until));
+}
+
 export function checkOSGiVersion(version: Version) {
   let vnum = versionNum(version);
   return 312 <= vnum && vnum <= versionNum(OSGiVersionMax);
@@ -460,9 +466,9 @@ function computeArtifacts(state: BuildStore) {
 
   state.artifacts = state.lwjgl[state.build === BuildType.Release ? state.version : state.build];
 
-  const vnum = versionNum(state.artifacts.version);
+  const { version } = state.artifacts;
   NATIVE_ALL.forEach((p) => {
-    if (state.platform[p] && vnum < versionNum(config.natives.byId[p].since)) {
+    if (state.platform[p] && !isNativeAvailable(config.natives.byId[p], version)) {
       state.platform[p] = false;
     }
   });
